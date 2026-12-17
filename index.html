@@ -28,25 +28,21 @@ maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <div class="logo">SHINRA</div>
   <div class="subtitle">A W A K E N I N G</div>
 
-  <div class="selection">
-    <button id="ryu" class="selected">
-      RYUKEN<br><small>FOUDRE</small>
-    </button>
-
-    <button id="kai">
-      KAIZEN<br><small>FEU</small>
-    </button>
-
-    <button id="sora">
-      AUREN<br><small>VENT</small>
-    </button>
-  </div>
+  <div class="roster-heading">CHOISIS TON COMBATTANT</div>
+  <div class="selection" id="roster"></div>
+  <label class="menu-label" for="skin">APPARENCE</label>
+  <select id="skin">
+    <option value="0">TENUE ORIGINALE</option>
+    <option value="1">TENUE CRÉPUSCULE</option>
+    <option value="2">TENUE ASTRale</option>
+    <option value="3">TENUE OBSIDIENNE</option>
+  </select>
 
   <label class="menu-label" for="mode">MODE DE JEU</label>
   <select id="mode">
     <option value="versus">1 VS 1 — COMBAT CPU</option>
     <option value="training">ENTRAÎNEMENT — ADVERSAIRE IMMOBILE</option>
-    <option value="online" disabled>1 VS 1 EN LIGNE — BIENTÔT</option>
+    <option value="online">1 VS 1 EN LIGNE — APERÇU</option>
   </select>
 
   <label class="menu-label" for="arena">CHOISIR L’ARÈNE</label>
