@@ -3,12 +3,14 @@ export const $=id=>document.getElementById(id);
 export function setupUI(game,controls) {
   function select(index) {
     game.selection=index;
-    $("ryu").classList.toggle("selected",index===0);
-    $("kai").classList.toggle("selected",index===1);
+    [$("ryu"),$("kai"),$("sora")].forEach((button,i)=>{
+      button.classList.toggle("selected",i===index);
+    });
   }
 
   $("ryu").onclick=()=>select(0);
   $("kai").onclick=()=>select(1);
+  $("sora").onclick=()=>select(2);
 
   $("start").onclick=()=>game.start();
   $("restart").onclick=()=>game.start();
