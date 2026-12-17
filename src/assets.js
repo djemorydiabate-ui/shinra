@@ -21,6 +21,15 @@ export const roster = [
     special: "FLAMME ÉCARLATE",
     ultimate: "ÉRUPTION SOLAIRE",
     model: "./public/models/kaizen.glb"
+  },
+  {
+    name: "AUREN",
+    color: 0x287a68,
+    hair: 0xe9c66d,
+    energy: 0x72ffd0,
+    special: "LAME DU ZÉPHYR",
+    ultimate: "OURAGAN ASTRAL",
+    model: "./public/models/auren.glb"
   }
 ];
 
