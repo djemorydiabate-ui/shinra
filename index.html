@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1,
+maximum-scale=1,user-scalable=no,viewport-fit=cover">
+
+<title>SHINRA : Awakening</title>
+
+<link rel="stylesheet" href="./src/styles.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body>
+
+<div id="game"></div>
+
+<section id="menu">
+  <div class="logo">SHINRA</div>
+  <div class="subtitle">A W A K E N I N G</div>
+
+  <div class="selection">
+    <button id="ryu" class="selected">
+      RYUKEN<br><small>FOUDRE</small>
+    </button>
+
+    <button id="kai">
+      KAIZEN<br><small>FEU</small>
+    </button>
+  </div>
+
+  <select id="arena">
+    <option value="day">Vallée céleste - Jour</option>
+    <option value="night">Vallée céleste - Nuit</option>
+  </select>
+
+  <select id="quality">
+    <option value="auto">Qualité automatique</option>
+    <option value="low">Performance</option>
+    <option value="high">Haute qualité</option>
+  </select>
+
+  <button id="start" class="primary">
+    COMBATTRE
+  </button>
+
+  <button id="settings">COMMANDES</button>
+</section>
+
+<section id="config" hidden>
+  <h2>COMMANDES</h2>
+  <div id="bindings"></div>
+  <button id="closeConfig">RETOUR</button>
+</section>
+
+<div id="loading" hidden>CHARGEMENT...</div>
+
+<div id="hud" hidden>
+  <div class="fighter">
+    <strong id="name1"></strong>
+    <div class="bar">
+      <div class="health" id="hp1"></div>
+    </div>
+    <div class="bar chakra">
+      <div id="cp1"></div>
+    </div>
+  </div>
+
+  <div id="timer">99</div>
+
+  <div class="fighter right">
+    <strong id="name2"></strong>
+    <div class="bar">
+      <div class="health" id="hp2"></div>
+    </div>
+    <div class="bar chakra">
+      <div id="cp2"></div>
+    </div>
+  </div>
+</div>
+
+<div id="combo"></div>
+<div id="announcement"></div>
+
+<div id="mobile" hidden>
+  <div id="joystick">
+    <div id="stick"></div>
+  </div>
+
+  <div id="actions">
+    <button data-action="ultimate" class="ultimate">ULT</button>
+    <button data-action="special" class="special">L</button>
+    <button data-action="jump">↑</button>
+    <button data-action="dodge">↝</button>
+    <button data-action="light">J</button>
+    <button data-action="heavy">K</button>
+    <button data-action="block">DEF</button>
+    <button data-action="lock">F</button>
+  </div>
+</div>
+
+<section id="result" hidden>
+  <h1 id="resultText"></h1>
+  <button id="restart" class="primary">REVANCHE</button>
+  <button id="home">MENU PRINCIPAL</button>
+</section>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
