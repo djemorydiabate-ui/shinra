@@ -248,7 +248,7 @@ export class Game {
       this.controls.read()
     );
 
-    const ai=computer(b,a,dt);
+    const ai=$("mode").value==="training" ? {x:0,z:0} : computer(b,a,dt);
 
     this.combat.updateFighter(a,b,input,dt);
 
