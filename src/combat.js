@@ -1,6 +1,33 @@
 import * as T from "three";
 import {sound} from "./audio.js";
 
+const powerProfiles={
+  VENT:{damage:15,speed:19,radius:.25,cooldown:2.0,shape:"shard",push:7},
+  OMBRE:{damage:21,speed:10,radius:.48,cooldown:3.1,shape:"orb",push:11},
+  FOUDRE:{damage:17,speed:25,radius:.22,cooldown:2.2,shape:"spark",push:8},
+  LUMIÈRE:{damage:18,speed:16,radius:.38,cooldown:2.6,shape:"star",push:9},
+  BRAISE:{damage:23,speed:12,radius:.43,cooldown:3.0,shape:"flame",push:13},
+  EAU:{damage:16,speed:15,radius:.55,cooldown:2.4,shape:"orb",push:6},
+  GLACE:{damage:19,speed:13,radius:.34,cooldown:2.8,shape:"shard",push:8},
+  ROCHE:{damage:25,speed:9,radius:.62,cooldown:3.4,shape:"rock",push:15},
+  LUNE:{damage:18,speed:17,radius:.4,cooldown:2.5,shape:"star",push:9},
+  ASTRAL:{damage:20,speed:14,radius:.5,cooldown:2.9,shape:"orb",push:10},
+  default:{damage:18,speed:12,radius:.34,cooldown:2.5,shape:"orb",push:8}
+};
+function powerFor(f,type) {
+  const key=String(f.data.element||"").toUpperCase();
+  const profile=powerProfiles[key]||powerProfiles.default;
+  const ultimate=type==="ultimate";
+  return {
+    damage:ultimate ? Math.round(profile.damage*1.9):profile.damage,
+    speed:ultimate ? profile.speed*.82:profile.speed,
+    radius:ultimate ? profile.radius*2.15:profile.radius,
+    cd:ultimate ? profile.cooldown*3.2:profile.cooldown,
+    push:ultimate ? profile.push*1.8:profile.push,
+    shape:profile.shape
+  };
+}
+
 const moves={
   light:{
     duration:.29,impact:.11,damage:6,
@@ -37,9 +64,9 @@ export class Combat {
   }
 
   attack(f,type) {
-    const m=moves[type];
+    const m={...moves[type],...(type==="special"||type==="ultimate" ? powerFor(f,type):{})};
 
-    if(!m || f.remaining>0) return;
+    if(!moves[type] || f.remaining>0) return;
     if(f.chakra<(m.cost||0)) return;
     if(f.cooldown[type]>0) return;
 
@@ -59,6 +86,7 @@ export class Combat {
 
     f.attack={
       type,
+      move:m,
       fired:false,
       direction:f.direction.clone()
     };
@@ -113,7 +141,7 @@ export class Combat {
     const a=f.attack;
     if(!a || a.fired) return;
 
-    const m=moves[a.type];
+    const m=a.move||moves[a.type];
 
     if(f.duration-f.remaining<m.impact) return;
     a.fired=true;
@@ -122,12 +150,15 @@ export class Combat {
       const ultimate=a.type==="ultimate";
       const radius=ultimate ? 1.05:.34;
 
-      const mesh=new T.Mesh(
-        this.projectileGeo,
-        this.fx.material(f.data.energy)
-      );
+      const shape=m.shape||"orb";
+      const geometry=shape==="shard" ? new T.OctahedronGeometry(1,0) :
+        shape==="spark" ? new T.TetrahedronGeometry(1,0) :
+        shape==="star" ? new T.DodecahedronGeometry(1,0) :
+        shape==="rock" ? new T.IcosahedronGeometry(1,1) :
+        this.projectileGeo;
+      const mesh=new T.Mesh(geometry,this.fx.material(f.data.energy));
 
-      mesh.scale.setScalar(radius);
+      mesh.scale.setScalar(m.radius||radius);
       mesh.position.copy(f.group.position);
       mesh.position.y+=1.18;
       mesh.position.addScaledVector(a.direction,.72);
@@ -136,9 +167,10 @@ export class Combat {
       this.shots.push({
         mesh,owner:f,target:enemy,
         direction:a.direction,
-        speed:ultimate ? 17:12,
+        speed:m.speed||(ultimate ? 17:12),
         damage:m.damage,
-        radius,life:2.3,ultimate,
+        push:m.push,
+        radius:m.radius||radius,life:2.3,ultimate,
         trail:0
       });
 
@@ -311,7 +343,7 @@ export class Combat {
       if(hit || s.life<=0) {
         if(hit) {
           this.damage(s.target,s.owner,s.damage,
-            s.ultimate ? 19:8,s.direction);
+            s.push||(s.ultimate ? 19:8),s.direction);
 
           this.fx.burst(s.mesh.position,
             s.owner.data.energy,
