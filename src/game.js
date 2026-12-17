@@ -87,6 +87,10 @@ export class Game {
 
   async start() {
     if(this.playing || this.loading) return;
+    if($("mode").value==="online") {
+      alert("Le mode en ligne est affiché en aperçu, mais le serveur multijoueur et le matchmaking ne sont pas encore installés. Les combats CPU et entraînement restent disponibles.");
+      return;
+    }
 
     this.loading=true;
     enableAudio();
