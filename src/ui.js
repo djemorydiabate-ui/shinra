@@ -1,16 +1,24 @@
+import {applySkin} from "./characters.js";
 export const $=id=>document.getElementById(id);
 
 export function setupUI(game,controls) {
   function select(index) {
     game.selection=index;
-    [$("ryu"),$("kai"),$("sora")].forEach((button,i)=>{
-      button.classList.toggle("selected",i===index);
+    const container=$("roster");
+    container.replaceChildren();
+    game.fighters.forEach((fighter,i)=>{
+      const button=document.createElement("button");
+      button.className=i===index?"selected":"";
+      button.innerHTML=fighter.data.name+'<small>'+(fighter.data.element||"ÉVEIL")+'</small>';
+      button.onclick=()=>select(i);
+      container.appendChild(button);
     });
   }
-
-  $("ryu").onclick=()=>select(0);
-  $("kai").onclick=()=>select(1);
-  $("sora").onclick=()=>select(2);
+  select(0);
+  $("skin").onchange=()=>{
+    const fighter=game.fighters[game.selection];
+    applySkin(fighter,Number($("skin").value));
+  };
 
   $("start").onclick=()=>game.start();
   $("restart").onclick=()=>game.start();
