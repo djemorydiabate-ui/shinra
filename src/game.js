@@ -120,10 +120,8 @@ export class Game {
       );
     }
 
-    await Promise.race([
-      this.modelPromise,
-      new Promise(resolve=>setTimeout(resolve,1800))
-    ]);
+    // Do not block combat startup on optional network model downloads.
+    // The procedural fighter is already ready and remains playable offline.
 
     this.player=this.fighters[this.selection];
     this.enemy=this.fighters[(this.selection+1)%this.fighters.length];
