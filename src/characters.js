@@ -4,35 +4,15 @@ import { loadModel } from "./assets.js";
 // Stylized semi-realistic MOBA look: stepped toon light, warm rim and
 // readable high-contrast shapes. Geometry remains procedural fallback art.
 function toon(color, options={}) {
-  const material=new T.MeshToonMaterial({
+  // Keep the material on Three.js built-in shader chunks for broad GPU support.
+  // Custom GLSL injection can fail on older mobile graphics drivers.
+  return new T.MeshToonMaterial({
     color,
     emissive:options.emissive ?? 0x000000,
     emissiveIntensity:options.emissiveIntensity ?? 0,
-    gradientMap:null,
     ...options
   });
-  material.onBeforeCompile=shader=>{
-    shader.vertexShader=shader.vertexShader.replace(
-      "#include <common>",
-      "#include <common>\nvarying vec3 vShinraViewNormal;"
-    ).replace(
-      "#include <beginnormal_vertex>",
-      "#include <beginnormal_vertex>\nvShinraViewNormal = normalize(normalMatrix * objectNormal);"
-    );
-    shader.fragmentShader=shader.fragmentShader.replace(
-      "#include <common>",
-      "#include <common>\nvarying vec3 vShinraViewNormal;"
-    ).replace(
-      "#include <output_fragment>",
-      `float shinraRim = pow(1.0 - max(dot(normalize(vShinraViewNormal), vec3(0.0,0.0,1.0)), 0.0), 2.4);
-       gl_FragColor.rgb += vec3(1.0,0.34,0.12) * shinraRim * 0.42;
-       #include <output_fragment>`
-    );
-  };
-  material.customProgramCacheKey=()=>"shinra-toon-rim-v1";
-  return material;
 }
-
 function part(parent,geometry,color,x,y,z,options={}) {
   const mesh=new T.Mesh(geometry,toon(color,options));
   mesh.position.set(x,y,z);
