@@ -113,8 +113,10 @@ export class Game {
     this.arena.setTheme($("arena").value);
 
     if(!this.modelPromise) {
-      this.modelPromise=Promise.all(
-        this.fighters.map(upgradeFighter)
+      // External character models are optional: a failed download must never
+      // prevent the procedural fighters from entering the match.
+      this.modelPromise=Promise.allSettled(
+        this.fighters.map(f=>upgradeFighter(f))
       );
     }
 
