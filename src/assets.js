@@ -6,6 +6,7 @@ const loader = new GLTFLoader();
 export const roster = [
   {
     name: "RYUKEN",
+    element: "ASTRAL",
     color: 0x1756a1,
     hair: 0xdce5f1,
     energy: 0x35caff,
@@ -18,6 +19,7 @@ export const roster = [
   },
   {
     name: "KAIZEN",
+    element: "BRAISE",
     color: 0xa51e26,
     hair: 0x191728,
     energy: 0xff5520,
@@ -30,6 +32,7 @@ export const roster = [
   },
   {
     name: "AUREN",
+    element: "VENT",
     color: 0x287a68,
     hair: 0xe9c66d,
     energy: 0x72ffd0,
