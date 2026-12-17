@@ -285,3 +285,24 @@ button:active {
     padding: 10px 14px;
   }
 }
+
+/* Refined anime-fighting-game menu */
+section#menu {
+  background:
+    radial-gradient(ellipse at 75% 22%, #167ab34a, transparent 42%),
+    radial-gradient(ellipse at 20% 85%, #c12b4140, transparent 45%),
+    linear-gradient(125deg,#070b18f5 0%,#111b35f2 52%,#090d1bf5 100%);
+}
+#menu:before {
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.2;
+  background:repeating-linear-gradient(115deg,transparent 0 42px,#9edfff16 43px 44px);
+}
+#menu > * { position:relative; }
+.logo { letter-spacing:.08em; transform:skewX(-8deg); text-shadow:0 0 18px #25c9ff,0 0 54px #1675d4,5px 6px #7c244d; }
+.subtitle { color:#e4b66b; font-weight:800; }
+.menu-label { color:#a9c7e9; font-size:11px; letter-spacing:.22em; font-weight:800; margin-bottom:-13px; }
+#menu select { width:min(340px,88vw); background:#101a31f2; border:1px solid #6fa7d477; text-align:center; }
+.selection button { min-width:125px; min-height:72px; background:linear-gradient(145deg,#172b4c,#101525); border-radius:3px; border-bottom:3px solid #3c8cb8; }
+.selection button.selected { border:1px solid #69e5ff; border-bottom:3px solid #69e5ff; box-shadow:0 0 24px #1bb8ff55,inset 0 0 20px #1bb8ff22; }
+.primary { border:0; border-radius:2px; clip-path:polygon(8% 0,100% 0,92% 100%,0 100%); background:linear-gradient(100deg,#e84a31,#f3b84d); box-shadow:0 8px 30px #f15b2b35; }
+#settings { background:transparent; border-color:#54708d; letter-spacing:.12em; }
