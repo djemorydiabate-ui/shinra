@@ -37,3 +37,17 @@ Le multijoueur en ligne, un grand roster, plusieurs arènes réellement différe
 ## Vérification automatique
 
 GitHub Actions vérifie la syntaxe JavaScript à chaque push et pull request. Cela ne remplace pas un test réel dans un navigateur.
+
+
+## Direction artistique des combattants
+
+Les personnages procéduraux utilisent maintenant une direction artistique **stylized semi-realistic / mobile MOBA** :
+- éclairage toon avec contour lumineux chaud (rim light) ;
+- proportions héroïques, épaules larges, taille resserrée et silhouette lisible ;
+- visages détaillés, mèches de cheveux, armure asymétrique, ceinture, gants et bottes ;
+- accents lumineux liés à l'énergie et palettes différenciées pour Ryuken, Kaizen et Auren ;
+- matériaux stylisés et contrastés, avec détails de surface en géométrie légère.
+
+### Limites techniques actuelles
+
+Cette amélioration concerne les modèles procéduraux de secours. Elle ne transforme pas automatiquement le projet en modèles de production de 15 000 à 30 000 triangles avec textures 2K, squelette de 60 à 90 os, blendshapes faciaux, exports FBX et LOD. Ces éléments doivent être créés et riggés dans un logiciel 3D (par exemple Blender) puis exportés en GLB/GLTF avec leurs animations pour le moteur web. Les modèles externes ne remplacent les personnages procéduraux que si les fichiers et animations requis sont présents.
