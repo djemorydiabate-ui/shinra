@@ -20,8 +20,22 @@ export function setupUI(game,controls) {
     applySkin(fighter,Number($("skin").value));
   };
 
-  $("start").onclick=()=>game.start();
-  $("restart").onclick=()=>game.start();
+  async function launchGame() {
+    try {
+      await game.start();
+    } catch(error) {
+      console.error("SHINRA launch error:",error);
+      game.loading=false;
+      game.playing=false;
+      $("loading").hidden=true;
+      $("hud").hidden=true;
+      $("mobile").hidden=true;
+      $("menu").hidden=false;
+      alert("Le combat n'a pas pu démarrer : "+(error?.message||error)+"\\nRéessaie en qualité « Performance ». Si le problème continue, envoie une capture de ce message.");
+    }
+  }
+  $("start").onclick=launchGame;
+  $("restart").onclick=launchGame;
   $("home").onclick=()=>game.home();
 
   const labels={
