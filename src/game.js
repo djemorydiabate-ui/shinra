@@ -242,18 +242,29 @@ export class Game {
       this.combat.cinematic>0 ? .55:1
     );
 
-    this.time-=dt;
+    const training=$("mode").value==="training";
+    if(!training) this.time-=dt;
 
     const input=this.follow.convert(
       this.controls.read()
     );
 
-    const ai=$("mode").value==="training" ? {x:0,z:0} : computer(b,a,dt);
+    const ai=training ? {x:0,z:0} : computer(b,a,dt);
 
     this.combat.updateFighter(a,b,input,dt);
 
     if(b.hp>0)
       this.combat.updateFighter(b,a,ai,dt);
+    else if(training) {
+      // Keep the training target available after a knockout.
+      b.hp=100;
+      b.chakra=65;
+      b.state="idle";
+      b.remaining=0;
+      b.attack=null;
+      b.velocity.set(0,0,0);
+      b.group.position.set(2.5,0,0);
+    }
 
     this.combat.separate(a,b);
     this.combat.updateShots(dt);
@@ -272,7 +283,7 @@ export class Game {
 
     updateHUD(a,b,this.time);
 
-    if(a.hp<=0 || b.hp<=0 || this.time<=0)
+    if(a.hp<=0 || (!training && (b.hp<=0 || this.time<=0)))
       this.finish();
   }
 
