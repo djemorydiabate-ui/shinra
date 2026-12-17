@@ -159,7 +159,22 @@ function humanoid(data) {
 
   return {root,body,head,arms,legs};
 }
+export function applySkin(f,variant=0) {
+  const palettes=[
+    {color:f.data.baseColor??f.data.color,hair:f.data.baseHair??f.data.hair,energy:f.data.baseEnergy??f.data.energy,metal:f.data.baseMetal??f.data.metal},
+    {color:0x49365f,hair:0xe8c5ff,energy:0xb58cff,metal:0xb9a6d8},
+    {color:0x9a5c2d,hair:0xffe6a1,energy:0xffb52e,metal:0xffd98a},
+    {color:0x202633,hair:0x8b9aa9,energy:0x58e6df,metal:0x647c91}
+  ];
+  const palette=palettes[variant]||palettes[0];
+  Object.assign(f.data,palette);
+  if(f.rig?.root) f.group.remove(f.rig.root);
+  f.rig=humanoid(f.data);
+  f.group.add(f.rig.root);
+}
 export function createFighter(scene,data,x) {
+  data.baseColor=data.color; data.baseHair=data.hair; data.baseEnergy=data.energy; data.baseMetal=data.metal;
+
   const group=new T.Group();
   scene.add(group);
   group.position.x=x;
