@@ -38,10 +38,12 @@ export class Game {
     this.follow=new FightCamera(this.camera);
     this.controls=new Controls();
 
-    this.fighters=[
-      createFighter(this.scene,roster[0],-2.5),
-      createFighter(this.scene,roster[1],2.5)
-    ];
+    this.fighters=roster.map((data,index)=>
+      createFighter(this.scene,data,index===0 ? -2.5:2.5)
+    );
+    this.fighters.forEach((fighter,index)=>{
+      fighter.group.visible=index<2;
+    });
 
     this.selection=0;
     this.playing=false;
@@ -118,7 +120,11 @@ export class Game {
     ]);
 
     this.player=this.fighters[this.selection];
-    this.enemy=this.fighters[1-this.selection];
+    this.enemy=this.fighters[(this.selection+1)%this.fighters.length];
+
+    for(const fighter of this.fighters) {
+      fighter.group.visible=fighter===this.player || fighter===this.enemy;
+    }
 
     this.combat.clear();
     this.effects.clear();
