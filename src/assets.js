@@ -39,7 +39,7 @@ export const roster = [
     special: "LAME DU ZÉPHYR",
     ultimate: "OURAGAN ASTRAL",
     model: "./public/models/auren.glb"
-  }
+  },
   {name:"VAYU",element:"VENT",color:3633082,hair:14280959,energy:5622527,skin:13208944,dark:0x182033,metal:0xc6d4e4,special:"ART VENT",ultimate:"ÉVEIL VAYU",model:"./public/models/vayu.glb"},
   {name:"KAGETSU",element:"OMBRE",color:5651331,hair:2366773,energy:11767039,skin:14198921,dark:0x182033,metal:0xc6d4e4,special:"ART OMBRE",ultimate:"ÉVEIL KAGETSU",model:"./public/models/kagetsu.glb"},
   {name:"RAIZEN",element:"FOUDRE",color:10173495,hair:15778924,energy:16737598,skin:11104083,dark:0x182033,metal:0xc6d4e4,special:"ART FOUDRE",ultimate:"ÉVEIL RAIZEN",model:"./public/models/raizen.glb"},
