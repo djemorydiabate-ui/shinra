@@ -139,19 +139,53 @@ function humanoid(data) {
 
   return {root,body,head,arms,legs};
 }
+export const skinNames=["AZUR","RUBIS","ÉMERAUDE","AMÉTHYSTE","OR","ARGENT","ONYX","ROSE NÉBULEUSE","GLACE","LAVE","ÉCLIPSE","AUBE","CRISTAL","DRAGON","PHÉNIX","OCÉAN","ORAGE","FORÊT","SABLE","COSMOS","VENIN","CORAIL","LUNE","SOLEIL","FANTÔME","IMPÉRIAL","NÉON","CENDRE","PRISME","ÉTERNEL"];
+const extraSkins=[
+    {color:1526403,hair:10214655,energy:3522559,metal:9161192},
+    {color:9052203,hair:2561057,energy:16738127,metal:14852256},
+    {color:1534794,hair:13955744,energy:6419878,metal:12052158},
+    {color:5585794,hair:15255039,energy:11898111,metal:12825062},
+    {color:9990186,hair:16770721,energy:16761659,metal:16768908},
+    {color:6846601,hair:15922682,energy:12179701,metal:14476782},
+    {color:1514279,hair:7831700,energy:5234908,metal:5859191},
+    {color:9522032,hair:16761308,energy:16744378,metal:15775442},
+    {color:5079974,hair:15793407,energy:10284287,metal:12183799},
+    {color:8204317,hair:16761195,energy:16733227,metal:14060372},
+    {color:2565707,hair:11904744,energy:7890905,metal:9668799},
+    {color:11828290,hair:16773045,energy:16765803,metal:16770734},
+    {color:5602460,hair:15071231,energy:9165055,metal:13756658},
+    {color:2317416,hair:9234919,energy:3462865,metal:10144458},
+    {color:9318942,hair:16765034,energy:16738856,metal:16759408},
+    {color:1527414,hair:10283263,energy:2395099,metal:11000302},
+    {color:3952003,hair:12835071,energy:6986751,metal:10467557},
+    {color:2644027,hair:12838820,energy:6936204,metal:10472617},
+    {color:8872507,hair:15913120,energy:12945997,metal:14204046},
+    {color:2435944,hair:12109567,energy:9272575,metal:10201055},
+    {color:4549420,hair:13301130,energy:10217035,metal:12112011},
+    {color:10181460,hair:16762805,energy:16751499,metal:15119528},
+    {color:4541571,hair:14804479,energy:10332415,metal:11910373},
+    {color:10116386,hair:16773020,energy:16758062,metal:16767115},
+    {color:3159107,hair:12173520,energy:9149098,metal:8227229},
+    {color:8080162,hair:16767392,energy:15114828,metal:14069117},
+    {color:482419,hair:9566975,energy:2285823,metal:8903144},
+    {color:5592154,hair:14869218,energy:10921648,metal:12105922},
+    {color:5127304,hair:16763135,energy:15697151,metal:12953563},
+    {color:2506341,hair:15728639,energy:7536592,metal:11787233}
+];
 export function applySkin(f,variant=0) {
-  const palettes=[
-    {color:f.data.baseColor??f.data.color,hair:f.data.baseHair??f.data.hair,energy:f.data.baseEnergy??f.data.energy,metal:f.data.baseMetal??f.data.metal},
-    {color:0x49365f,hair:0xe8c5ff,energy:0xb58cff,metal:0xb9a6d8},
-    {color:0x9a5c2d,hair:0xffe6a1,energy:0xffb52e,metal:0xffd98a},
-    {color:0x202633,hair:0x8b9aa9,energy:0x58e6df,metal:0x647c91}
-  ];
-  const palette=palettes[variant]||palettes[0];
+  const original={
+    color:f.data.baseColor??f.data.color,
+    hair:f.data.baseHair??f.data.hair,
+    energy:f.data.baseEnergy??f.data.energy,
+    metal:f.data.baseMetal??f.data.metal
+  };
+  const palette=variant===0 ? original : extraSkins[(variant-1)%extraSkins.length];
   Object.assign(f.data,palette);
   if(f.rig?.root) f.group.remove(f.rig.root);
   f.rig=humanoid(f.data);
   f.group.add(f.rig.root);
 }
+
 export function createFighter(scene,data,x) {
   data.baseColor=data.color; data.baseHair=data.hair; data.baseEnergy=data.energy; data.baseMetal=data.metal;
 
